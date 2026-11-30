@@ -85,17 +85,24 @@ function validate(clickedBtn) {
 			}
 
 			if (in_prep_orders.isError === false) {
-				if (neworder.ordertype.includes('LMT')) {
-					if (neworder.action === 'B' && Number(neworder.lmt_price) > cur_price)
+				if (neworder.ordertype === 'LMT') {
+					if (neworder.action === 'B' && Number(neworder.lmt_price) >= cur_price)
 						in_prep_orders.isError = true;
-					else if (neworder.action === 'S' && Number(neworder.lmt_price) < cur_price)
+					else if (neworder.action === 'S' && Number(neworder.lmt_price) <= cur_price)
 						in_prep_orders.isError = true;
 				}
 
 				if (neworder.ordertype.includes('SL')) {
-					if (neworder.action === 'B' && Number(neworder.trg_price) < cur_price)
+					if (neworder.action === 'B' && Number(neworder.trg_price) <= cur_price)
 						in_prep_orders.isError = true;
-					else if (neworder.action === 'S' && Number(neworder.trg_price) > cur_price)
+					else if (neworder.action === 'S' && Number(neworder.trg_price) >= cur_price)
+						in_prep_orders.isError = true;
+				}
+
+				if (neworder.ordertype === 'SL-LMT') {
+					if (neworder.action === 'B' && Number(neworder.lmt_price) <= Number(neworder.trg_price))
+						in_prep_orders.isError = true;
+					else if (neworder.action === 'S' && Number(neworder.lmt_price) >= Number(neworder.trg_price))
 						in_prep_orders.isError = true;
 				}
 				clickedBtn.style.border = in_prep_orders.isError ? '1px solid red' : 'none';

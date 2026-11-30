@@ -6,7 +6,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { ConfigService } from '../serverlocal/service/config/configservice.mjs';
-import type { AuthData } from '../serverlocal/utils/types.js';
 import { DataApi } from '../serverlocal/api/data.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -20,8 +19,8 @@ const mimeTypes = {
     png: 'image/png'
 };
 const options = {
-    key: fs.readFileSync(path.resolve(import.meta.dirname, process.env.ssl_key!)),
-    cert: fs.readFileSync(path.resolve(import.meta.dirname, process.env.ssl_cert!)),
+    key: fs.readFileSync(path.resolve(import.meta.dirname, `certs/${process.env.ssl_key!}`)),
+    cert: fs.readFileSync(path.resolve(import.meta.dirname, `certs/${process.env.ssl_cert!}`)),
     minVersion: 'TLSv1.2',
     maxVersion: 'TLSv1.3'
 };

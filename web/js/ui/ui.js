@@ -206,7 +206,6 @@ function changeOrderType(c, p) {
 	trg_price_tb.disabled = !c.textContent.includes('SL');
 	if (trg_price_tb.disabled)
 		trg_price_tb.value = "";
-
 }
 
 function hl_row(c, p) {
