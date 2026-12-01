@@ -3,7 +3,7 @@ function emit(event, arg1, arg2) {
 }
 
 function lookbackPeriod() {
-	const historyEnd = profile.simStartTime;
+	const historyEnd = profile.mode === 'HISTORY' ? profile.simStartTime : (Date.now() + 5.5 * 60 * 60 * 1000);
 	const historyStart = historyEnd - 3 * 24 * 60 * 60 * 1000;
 	return { startTime: historyStart, endTime: historyEnd, interval: '5minute' };
 }
@@ -14,14 +14,13 @@ function requestHistory() {
 	emit('history', { symbols: symbols, ...lookbackPeriod() });
 }
 
-function changeSpeed() {
-	var selectBoxValue = document.getElementById("optionSpeed").value;
-	emit('speed', selectBoxValue);
-}
-
 function start() {
 	requestHistory();
 	emit('startv2', profile);
+}
+function changeSpeed() {
+	var selectBoxValue = document.getElementById("optionSpeed").value;
+	emit('speed', selectBoxValue);
 }
 
 function pauseResume() {

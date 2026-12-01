@@ -49,7 +49,7 @@ export class KotakNeoTradeService extends BrokerTradeServiceImpl {
             es: EXCHANGES[order.stockCode],
             pc: order.product,
             pr: String(order.lmt_price),
-            pt: order.ordertype == 'MKT' ? 'MKT' : order.ordertype === 'LMT' ? 'L' : order.ordertype === 'SL-MKT' ? 'SL-M' : 'SL',
+            pt: order.ordertype === 'LMT' ? 'L' : order.ordertype === 'SL-LMT' ? 'SL' : order.ordertype === 'SL-MKT' ? 'SL-M' : 'MKT',
             qt: String(order.quantity),
             tt: order.action,
             tp: String(order.trg_price),
